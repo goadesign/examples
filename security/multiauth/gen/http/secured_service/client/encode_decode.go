@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 	"strconv"
 	"strings"
 
@@ -25,6 +26,9 @@ import (
 // set to call the "secured_service" service "signin" endpoint
 func (c *Client) BuildSigninRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: SigninSecuredServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("secured_service", "signin", u.String(), err)
@@ -115,6 +119,9 @@ func DecodeSigninResponse(decoder func(*http.Response) goahttp.Decoder, restoreB
 // set to call the "secured_service" service "secure" endpoint
 func (c *Client) BuildSecureRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: SecureSecuredServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("secured_service", "secure", u.String(), err)
@@ -223,6 +230,9 @@ func DecodeSecureResponse(decoder func(*http.Response) goahttp.Decoder, restoreB
 // path set to call the "secured_service" service "doubly_secure" endpoint
 func (c *Client) BuildDoublySecureRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DoublySecureSecuredServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("PUT", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("secured_service", "doubly_secure", u.String(), err)
@@ -330,6 +340,9 @@ func DecodeDoublySecureResponse(decoder func(*http.Response) goahttp.Decoder, re
 // endpoint
 func (c *Client) BuildAlsoDoublySecureRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: AlsoDoublySecureSecuredServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("secured_service", "also_doubly_secure", u.String(), err)

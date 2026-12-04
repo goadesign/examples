@@ -14,6 +14,8 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
+	"strings"
 
 	session "goa.design/examples/cookies/gen/session"
 	goahttp "goa.design/goa/v3/http"
@@ -24,6 +26,12 @@ import (
 // path set to call the "session" service "create_session" endpoint
 func (c *Client) BuildCreateSessionRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: CreateSessionSessionPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix
+		if strings.HasSuffix(c.BasePath, "/") {
+			u.Path += "/"
+		}
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("session", "create_session", u.String(), err)
@@ -123,6 +131,12 @@ func DecodeCreateSessionResponse(decoder func(*http.Response) goahttp.Decoder, r
 // path set to call the "session" service "use_session" endpoint
 func (c *Client) BuildUseSessionRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: UseSessionSessionPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix
+		if strings.HasSuffix(c.BasePath, "/") {
+			u.Path += "/"
+		}
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("session", "use_session", u.String(), err)

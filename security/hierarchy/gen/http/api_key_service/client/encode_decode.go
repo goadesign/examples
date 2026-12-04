@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 	"strings"
 
 	apikeyservice "goa.design/examples/security/hierarchy/gen/api_key_service"
@@ -24,6 +25,9 @@ import (
 // set to call the "api_key_service" service "default" endpoint
 func (c *Client) BuildDefaultRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DefaultAPIKeyServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("api_key_service", "default", u.String(), err)
@@ -91,6 +95,9 @@ func DecodeDefaultResponse(decoder func(*http.Response) goahttp.Decoder, restore
 // set to call the "api_key_service" service "secure" endpoint
 func (c *Client) BuildSecureRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: SecureAPIKeyServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("api_key_service", "secure", u.String(), err)

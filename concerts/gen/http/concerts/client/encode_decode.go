@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 	"strconv"
 
 	concerts "goa.design/examples/concerts/gen/concerts"
@@ -26,6 +27,9 @@ import (
 // to call the "concerts" service "list" endpoint
 func (c *Client) BuildListRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ListConcertsPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concerts", "list", u.String(), err)
@@ -112,6 +116,9 @@ func DecodeListResponse(decoder func(*http.Response) goahttp.Decoder, restoreBod
 // set to call the "concerts" service "create" endpoint
 func (c *Client) BuildCreateRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: CreateConcertsPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concerts", "create", u.String(), err)
@@ -221,6 +228,10 @@ func (c *Client) BuildShowRequest(ctx context.Context, v any) (*http.Request, er
 
 	rawPath := fmt.Sprintf("/concerts/%v", url.PathEscape(fmt.Sprint(concertID)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ShowConcertsPath(concertID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concerts", "show", u.String(), err)
@@ -314,6 +325,10 @@ func (c *Client) BuildUpdateRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/concerts/%v", url.PathEscape(fmt.Sprint(concertID)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: UpdateConcertsPath(concertID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("PUT", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concerts", "update", u.String(), err)
@@ -438,6 +453,10 @@ func (c *Client) BuildDeleteRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/concerts/%v", url.PathEscape(fmt.Sprint(concertID)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DeleteConcertsPath(concertID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("DELETE", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concerts", "delete", u.String(), err)

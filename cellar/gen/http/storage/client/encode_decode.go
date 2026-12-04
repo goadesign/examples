@@ -16,6 +16,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/url"
+	"path"
 	"strconv"
 
 	storage "goa.design/examples/cellar/gen/storage"
@@ -28,6 +29,9 @@ import (
 // to call the "storage" service "list" endpoint
 func (c *Client) BuildListRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ListStoragePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "list", u.String(), err)
@@ -110,6 +114,10 @@ func (c *Client) BuildShowRequest(ctx context.Context, v any) (*http.Request, er
 
 	rawPath := fmt.Sprintf("/storage/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ShowStoragePath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "show", u.String(), err)
@@ -242,6 +250,9 @@ func DecodeShowResponse(decoder func(*http.Response) goahttp.Decoder, restoreBod
 // to call the "storage" service "add" endpoint
 func (c *Client) BuildAddRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: AddStoragePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "add", u.String(), err)
@@ -329,6 +340,10 @@ func (c *Client) BuildRemoveRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/storage/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: RemoveStoragePath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("DELETE", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "remove", u.String(), err)
@@ -380,6 +395,9 @@ func DecodeRemoveResponse(decoder func(*http.Response) goahttp.Decoder, restoreB
 // to call the "storage" service "rate" endpoint
 func (c *Client) BuildRateRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: RateStoragePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "rate", u.String(), err)
@@ -452,6 +470,9 @@ func DecodeRateResponse(decoder func(*http.Response) goahttp.Decoder, restoreBod
 // set to call the "storage" service "multi_add" endpoint
 func (c *Client) BuildMultiAddRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: MultiAddStoragePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "multi_add", u.String(), err)
@@ -544,6 +565,9 @@ func DecodeMultiAddResponse(decoder func(*http.Response) goahttp.Decoder, restor
 // path set to call the "storage" service "multi_update" endpoint
 func (c *Client) BuildMultiUpdateRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: MultiUpdateStoragePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("PUT", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("storage", "multi_update", u.String(), err)

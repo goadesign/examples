@@ -1,10 +1,10 @@
 module goa.design/examples/cookies
 
-go 1.27.3
+go 1.26.0
 
 require (
 	github.com/rs/xid v1.6.0
-	goa.design/goa/v3 v3.36.0
+	goa.design/goa/v3 v3.37.0
 )
 
 require (

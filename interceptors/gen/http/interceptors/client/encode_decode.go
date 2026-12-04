@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	interceptors "goa.design/examples/interceptors/gen/interceptors"
 	goahttp "goa.design/goa/v3/http"
@@ -38,6 +39,10 @@ func (c *Client) BuildGetRequest(ctx context.Context, v any) (*http.Request, err
 
 	rawPath := fmt.Sprintf("/records/%v/%v", url.PathEscape(fmt.Sprint(tenantID)), url.PathEscape(fmt.Sprint(recordID)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: GetInterceptorsPath(tenantID, recordID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("interceptors", "get", u.String(), err)
@@ -166,6 +171,10 @@ func (c *Client) BuildCreateRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/records/%v", url.PathEscape(fmt.Sprint(tenantID)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: CreateInterceptorsPath(tenantID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("interceptors", "create", u.String(), err)
@@ -269,6 +278,10 @@ func (c *Client) BuildStreamRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/records/%v/stream", url.PathEscape(fmt.Sprint(tenantID)))
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: StreamInterceptorsPath(tenantID), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("interceptors", "stream", u.String(), err)

@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"path"
 	"strconv"
 
 	tus "goa.design/examples/tus/gen/tus"
@@ -39,6 +40,10 @@ func (c *Client) BuildHeadRequest(ctx context.Context, v any) (*http.Request, er
 
 	rawPath := fmt.Sprintf("/upload/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: HeadTusPath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("HEAD", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("tus", "head", u.String(), err)
@@ -326,6 +331,10 @@ func (c *Client) BuildPatchRequest(ctx context.Context, v any) (*http.Request, e
 
 	rawPath := fmt.Sprintf("/upload/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: PatchTusPath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("PATCH", u.String(), body)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("tus", "patch", u.String(), err)
@@ -912,6 +921,9 @@ func BuildPatchStreamPayload(payload any, fpath string) (*tus.PatchRequestData, 
 // set to call the "tus" service "options" endpoint
 func (c *Client) BuildOptionsRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: OptionsTusPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("OPTIONS", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("tus", "options", u.String(), err)
@@ -1043,6 +1055,9 @@ func (c *Client) BuildPostRequest(ctx context.Context, v any) (*http.Request, er
 	}
 	body = rd.Body
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: PostTusPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), body)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("tus", "post", u.String(), err)
@@ -1542,6 +1557,10 @@ func (c *Client) BuildDeleteRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/upload/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DeleteTusPath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("DELETE", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("tus", "delete", u.String(), err)

@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	sommelier "goa.design/examples/cellar/gen/sommelier"
 	sommelierviews "goa.design/examples/cellar/gen/sommelier/views"
@@ -24,6 +25,9 @@ import (
 // to call the "sommelier" service "pick" endpoint
 func (c *Client) BuildPickRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: PickSommelierPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("sommelier", "pick", u.String(), err)

@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	retry "goa.design/examples/retry/gen/retry"
 	goahttp "goa.design/goa/v3/http"
@@ -36,6 +37,10 @@ func (c *Client) BuildGetMessageRequest(ctx context.Context, v any) (*http.Reque
 
 	rawPath := fmt.Sprintf("/messages/%v", url.PathEscape(fmt.Sprint(id)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: GetMessageRetryPath(id), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("retry", "get_message", u.String(), err)

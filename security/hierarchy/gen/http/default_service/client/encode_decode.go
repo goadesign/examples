@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	defaultservice "goa.design/examples/security/hierarchy/gen/default_service"
 	goahttp "goa.design/goa/v3/http"
@@ -23,6 +24,9 @@ import (
 // set to call the "default_service" service "default" endpoint
 func (c *Client) BuildDefaultRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DefaultDefaultServicePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("default_service", "default", u.String(), err)

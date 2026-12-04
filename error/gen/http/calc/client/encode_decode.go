@@ -14,6 +14,8 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
+	"strings"
 
 	calc "goa.design/examples/error/gen/calc"
 	goahttp "goa.design/goa/v3/http"
@@ -23,6 +25,12 @@ import (
 // set to call the "calc" service "divide" endpoint
 func (c *Client) BuildDivideRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: DivideCalcPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix
+		if strings.HasSuffix(c.BasePath, "/") {
+			u.Path += "/"
+		}
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("calc", "divide", u.String(), err)

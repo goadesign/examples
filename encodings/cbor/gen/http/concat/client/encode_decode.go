@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	concat "goa.design/examples/encodings/cbor/gen/concat"
 	goahttp "goa.design/goa/v3/http"
@@ -38,6 +39,10 @@ func (c *Client) BuildConcatRequest(ctx context.Context, v any) (*http.Request, 
 
 	rawPath := fmt.Sprintf("/concat/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ConcatConcatPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("concat", "concat", u.String(), err)

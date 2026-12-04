@@ -14,6 +14,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 	"strings"
 
 	chatter "goa.design/examples/streaming/gen/chatter"
@@ -25,6 +26,9 @@ import (
 // set to call the "chatter" service "login" endpoint
 func (c *Client) BuildLoginRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: LoginChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "login", u.String(), err)
@@ -117,6 +121,9 @@ func (c *Client) BuildEchoerRequest(ctx context.Context, v any) (*http.Request, 
 		scheme = "wss"
 	}
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: EchoerChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "echoer", u.String(), err)
@@ -227,6 +234,9 @@ func (c *Client) BuildListenerRequest(ctx context.Context, v any) (*http.Request
 		scheme = "wss"
 	}
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: ListenerChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "listener", u.String(), err)
@@ -329,6 +339,9 @@ func (c *Client) BuildSummaryRequest(ctx context.Context, v any) (*http.Request,
 		scheme = "wss"
 	}
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: SummaryChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "summary", u.String(), err)
@@ -450,6 +463,9 @@ func (c *Client) BuildSubscribeRequest(ctx context.Context, v any) (*http.Reques
 		scheme = "wss"
 	}
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: SubscribeChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "subscribe", u.String(), err)
@@ -565,6 +581,9 @@ func (c *Client) BuildHistoryRequest(ctx context.Context, v any) (*http.Request,
 		scheme = "wss"
 	}
 	u := &url.URL{Scheme: scheme, Host: c.host, Path: HistoryChatterPath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("chatter", "history", u.String(), err)

@@ -152,38 +152,32 @@ paths:
                                 timeout: false
     /records/{tenantID}/stream:
         get:
-            tags:
-                - interceptors
-            summary: stream interceptors
             description: Stream records
             operationId: interceptors#stream
             parameters:
-                - name: tenantID
+                - description: Tenant ID for the request
+                  example: dd11abcb-f3b1-412f-9ede-6f80730d5a28
                   in: path
-                  description: Tenant ID for the request
+                  name: tenantID
                   required: true
                   schema:
-                    type: string
                     description: Tenant ID for the request
                     example: dd11abcb-f3b1-412f-9ede-6f80730d5a28
                     format: uuid
-                  example: dd11abcb-f3b1-412f-9ede-6f80730d5a28
-                - name: Authorization
+                    type: string
+                - description: JWT auth token
+                  example: Dolore repellendus sint soluta tenetur omnis.
                   in: header
-                  description: JWT auth token
+                  name: Authorization
                   required: true
                   schema:
-                    type: string
                     description: JWT auth token
                     example: Dolore repellendus sint soluta tenetur omnis.
-                  example: Dolore repellendus sint soluta tenetur omnis.
+                    type: string
             responses:
                 "101":
-                    description: Switching Protocols response.
                     content:
                         application/json:
-                            schema:
-                                $ref: '#/components/schemas/StreamResponseBody'
                             example:
                                 id: dd11abcb-f3b1-412f-9ede-6f80730d5a28
                                 spanID: dd11abcb-f3b1-412f-9ede-6f80730d5a28
@@ -191,6 +185,14 @@ paths:
                                 tenant: Accusantium facilis est et.
                                 traceID: dd11abcb-f3b1-412f-9ede-6f80730d5a28
                                 value: Et qui.
+                            schema:
+                                $ref: '#/components/schemas/StreamResponseBody'
+                    description: Switching Protocols response.
+            summary: stream interceptors
+            tags:
+                - interceptors
+            x-goa-streaming-payload:
+                $ref: '#/components/schemas/StreamStreamingBody'
 components:
     schemas:
         CreateRequestBody:

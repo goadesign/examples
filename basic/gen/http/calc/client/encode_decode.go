@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	calc "goa.design/examples/basic/gen/calc"
 	goahttp "goa.design/goa/v3/http"
@@ -38,6 +39,10 @@ func (c *Client) BuildMultiplyRequest(ctx context.Context, v any) (*http.Request
 
 	rawPath := fmt.Sprintf("/multiply/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: MultiplyCalcPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("calc", "multiply", u.String(), err)

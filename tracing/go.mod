@@ -1,11 +1,11 @@
 module goa.design/examples/tracing
 
-go 1.27.3
+go 1.26.0
 
 require (
 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
 	goa.design/examples/basic v0.0.0-20261007050358-2d54fff3396c
-	goa.design/goa/v3 v3.36.0
+	goa.design/goa/v3 v3.37.0
 	google.golang.org/grpc v1.85.0
 )
 

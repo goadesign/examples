@@ -1,10 +1,10 @@
 module goa.design/examples/security/multiauth
 
-go 1.27.3
+go 1.26.0
 
 require (
 	github.com/golang-jwt/jwt/v4 v4.5.2
-	goa.design/goa/v3 v3.36.0
+	goa.design/goa/v3 v3.37.0
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
 )

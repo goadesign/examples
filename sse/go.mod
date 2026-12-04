@@ -1,11 +1,11 @@
 module goa.design/examples/sse
 
-go 1.27.3
+go 1.26.0
 
 require (
 	github.com/shirou/gopsutil/v3 v3.24.5
 	goa.design/clue v1.3.0
-	goa.design/goa/v3 v3.36.0
+	goa.design/goa/v3 v3.37.0
 )
 
 require (

@@ -15,6 +15,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/url"
+	"path"
 
 	resume "goa.design/examples/multipart/gen/resume"
 	resumeviews "goa.design/examples/multipart/gen/resume/views"
@@ -25,6 +26,9 @@ import (
 // to call the "resume" service "list" endpoint
 func (c *Client) BuildListRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ListResumePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("resume", "list", u.String(), err)
@@ -95,6 +99,9 @@ func DecodeListResponse(decoder func(*http.Response) goahttp.Decoder, restoreBod
 // to call the "resume" service "add" endpoint
 func (c *Client) BuildAddRequest(ctx context.Context, v any) (*http.Request, error) {
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: AddResumePath()}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+	}
 	req, err := http.NewRequest("POST", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("resume", "add", u.String(), err)

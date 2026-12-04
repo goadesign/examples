@@ -15,6 +15,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 
 	text "goa.design/examples/encodings/text/gen/text"
 	goahttp "goa.design/goa/v3/http"
@@ -38,6 +39,10 @@ func (c *Client) BuildConcatstringsRequest(ctx context.Context, v any) (*http.Re
 
 	rawPath := fmt.Sprintf("/concatstrings/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ConcatstringsTextPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("text", "concatstrings", u.String(), err)
@@ -111,6 +116,10 @@ func (c *Client) BuildConcatbytesRequest(ctx context.Context, v any) (*http.Requ
 
 	rawPath := fmt.Sprintf("/concatbytes/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ConcatbytesTextPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("text", "concatbytes", u.String(), err)
@@ -184,6 +193,10 @@ func (c *Client) BuildConcatstringfieldRequest(ctx context.Context, v any) (*htt
 
 	rawPath := fmt.Sprintf("/concatstringfield/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ConcatstringfieldTextPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("text", "concatstringfield", u.String(), err)
@@ -258,6 +271,10 @@ func (c *Client) BuildConcatbytesfieldRequest(ctx context.Context, v any) (*http
 
 	rawPath := fmt.Sprintf("/concatbytesfield/%v/%v", url.PathEscape(fmt.Sprint(a)), url.PathEscape(fmt.Sprint(b)))
 	u := &url.URL{Scheme: c.scheme, Host: c.host, Path: ConcatbytesfieldTextPath(a, b), RawPath: rawPath}
+	if prefix := path.Join("/", c.BasePath); prefix != "/" {
+		u.Path = prefix + u.Path
+		u.RawPath = (&url.URL{Path: prefix}).EscapedPath() + u.RawPath
+	}
 	req, err := http.NewRequest("GET", u.String(), nil)
 	if err != nil {
 		return nil, goahttp.ErrInvalidURL("text", "concatbytesfield", u.String(), err)

@@ -8,38 +8,41 @@ servers:
 paths:
     /echoer:
         get:
-            tags:
-                - chatter
-            summary: echoer chatter
             description: Echoes the message sent by the client.
             operationId: chatter#echoer
             responses:
                 "101":
-                    description: Switching Protocols response.
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Esse perferendis explicabo amet praesentium ducimus.
                             example: Esse perferendis explicabo amet praesentium ducimus.
+                            schema:
+                                example: Esse perferendis explicabo amet praesentium ducimus.
+                                type: string
+                    description: Switching Protocols response.
                 "401":
-                    description: 'unauthorized: Unauthorized response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Beatae impedit.
                             example: Beatae impedit.
+                            schema:
+                                example: Beatae impedit.
+                                type: string
+                    description: 'unauthorized: Unauthorized response.'
                 "403":
-                    description: 'invalid-scopes: Forbidden response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Earum magnam aut quisquam accusantium aut.
                             example: Earum magnam aut quisquam accusantium aut.
+                            schema:
+                                example: Earum magnam aut quisquam accusantium aut.
+                                type: string
+                    description: 'invalid-scopes: Forbidden response.'
             security:
                 - jwt_header_Authorization: []
+            summary: echoer chatter
+            tags:
+                - chatter
+            x-goa-streaming-payload:
+                type: string
+                example: Dolorum omnis laborum numquam sit esse explicabo.
     /history:
         get:
             tags:
@@ -91,32 +94,35 @@ paths:
                 - jwt_header_Authorization: []
     /listener:
         get:
-            tags:
-                - chatter
-            summary: listener chatter
             description: Listens to the messages sent by the client.
             operationId: chatter#listener
             responses:
                 "101":
                     description: Switching Protocols response.
                 "401":
-                    description: 'unauthorized: Unauthorized response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Et atque.
                             example: Et atque.
+                            schema:
+                                example: Et atque.
+                                type: string
+                    description: 'unauthorized: Unauthorized response.'
                 "403":
-                    description: 'invalid-scopes: Forbidden response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Ducimus dolorem autem architecto magnam aspernatur est.
                             example: Ducimus dolorem autem architecto magnam aspernatur est.
+                            schema:
+                                example: Ducimus dolorem autem architecto magnam aspernatur est.
+                                type: string
+                    description: 'invalid-scopes: Forbidden response.'
             security:
                 - jwt_header_Authorization: []
+            summary: listener chatter
+            tags:
+                - chatter
+            x-goa-streaming-payload:
+                type: string
+                example: Vel sapiente accusantium rerum magni enim.
     /login:
         post:
             tags:
@@ -183,18 +189,12 @@ paths:
                 - jwt_header_Authorization: []
     /summary:
         get:
-            tags:
-                - chatter
-            summary: summary chatter
             description: Summarizes the chat messages sent by the client.
             operationId: chatter#summary
             responses:
                 "101":
-                    description: Switching Protocols response.
                     content:
                         application/json:
-                            schema:
-                                $ref: '#/components/schemas/ChatSummaryResponseCollection'
                             example:
                                 - length: 6468000556522877742
                                   message: Distinctio omnis.
@@ -208,24 +208,33 @@ paths:
                                 - length: 6468000556522877742
                                   message: Distinctio omnis.
                                   sent_at: "2002-03-31T13:56:45Z"
+                            schema:
+                                $ref: '#/components/schemas/ChatSummaryResponseCollection'
+                    description: Switching Protocols response.
                 "401":
-                    description: 'unauthorized: Unauthorized response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Aut enim molestias eos nesciunt.
                             example: Aut enim molestias eos nesciunt.
+                            schema:
+                                example: Aut enim molestias eos nesciunt.
+                                type: string
+                    description: 'unauthorized: Unauthorized response.'
                 "403":
-                    description: 'invalid-scopes: Forbidden response.'
                     content:
                         application/json:
-                            schema:
-                                type: string
-                                example: Provident harum quia et est.
                             example: Provident harum quia et est.
+                            schema:
+                                example: Provident harum quia et est.
+                                type: string
+                    description: 'invalid-scopes: Forbidden response.'
             security:
                 - jwt_header_Authorization: []
+            summary: summary chatter
+            tags:
+                - chatter
+            x-goa-streaming-payload:
+                type: string
+                example: Excepturi ut necessitatibus et.
 components:
     schemas:
         ChatSummaryResponse:
