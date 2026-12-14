@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/google/uuid v1.6.0
-	goa.design/goa/v3 v3.37.0
+	goa.design/goa/v3 v3.37.1
 )
 
 require (

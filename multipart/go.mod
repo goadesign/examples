@@ -2,7 +2,7 @@ module goa.design/examples/multipart
 
 go 1.26.0
 
-require goa.design/goa/v3 v3.37.0
+require goa.design/goa/v3 v3.37.1
 
 require (
 	github.com/dimfeld/httppath v0.0.0-20170720192232-ee938bf73598 // indirect

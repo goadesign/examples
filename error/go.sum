@@ -30,8 +30,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
-goa.design/goa/v3 v3.37.0 h1:XEnqMFHte0lXNYv1qYz3JqombIM+eVKK/igA6h+7dks=
-goa.design/goa/v3 v3.37.0/go.mod h1:IvDMWgcyZhUAjZSqbjaTErO5NXQug0QQo/Bi1eQGr9c=
+goa.design/goa/v3 v3.37.1 h1:9vkjroYiBbqkyTOdWkc7L5WcLY2l4mz68+yfb98w36E=
+goa.design/goa/v3 v3.37.1/go.mod h1:xmh+FlTcacfI2GbVIs140kgkwReEAtxvWLmxGeS1lmI=
 golang.org/x/mod v0.44.0 h1:hg0fDBZ88WVX4qybWUskhnZCKlW/QT+FsC6RL0a8DhQ=
 golang.org/x/mod v0.44.0/go.mod h1:xvLutBHi5/CniiRvjdOQFmiqkA+6W75eqB/YrRpUnVo=
 golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=

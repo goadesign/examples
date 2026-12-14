@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
 	goa.design/examples/basic v0.0.0-20261204165420-52d2f9fe894f
-	goa.design/goa/v3 v3.37.0
+	goa.design/goa/v3 v3.37.1
 	google.golang.org/grpc v1.86.0
 )
 
