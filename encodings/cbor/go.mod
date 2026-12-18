@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/fxamacker/cbor/v2 v2.10.0
 	goa.design/clue v1.3.0
-	goa.design/goa/v3 v3.37.1
+	goa.design/goa/v3 v3.38.0
 )
 
 require (
